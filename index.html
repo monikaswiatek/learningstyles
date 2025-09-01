@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learning Styles Quiz</title>
+  <style>
+    :root {
+      --bg: #f6fbff;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --accent: #84c5f4;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; color: var(--ink); background: linear-gradient(180deg, var(--bg), #eef7ff);
+    }
+    header { padding: 2rem 1rem; text-align: center; border-bottom: 1px solid var(--border); }
+    h1 { margin: 0; font-size: 2rem; letter-spacing: 0.2px; }
+    p.lead { margin: 0.5rem auto 0; max-width: 60ch; color: var(--muted); }
+    .wrap { max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; }
+    .quiz-card, .result-card, .tips-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    .question { padding: 1rem; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 1rem; background: #fcfeff; }
+    .question h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+    .option { display: grid; grid-template-columns: 1.25rem 1fr; gap: 0.5rem; align-items: start; padding: 0.4rem 0.5rem; border-radius: 10px; }
+    .option:hover { background: #f1f7ff; }
+    .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+    button { appearance: none; border: 1px solid var(--border); background: var(--ink); color: white; padding: 0.75rem 1rem; border-radius: 999px; cursor: pointer; font-weight: 600; }
+    button.secondary { background: white; color: var(--ink); }
+    .result-area { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
+    @media (min-width: 900px) { .result-area { grid-template-columns: 1fr 1fr; } }
+    .badge { display: inline-block; padding: 0.35rem 0.6rem; border-radius: 999px; font-size: 0.85rem; margin-right: 0.5rem; border: 1px solid var(--border); }
+    .badge.v { background: #eef7ff; }
+    .badge.a { background: #f3f0ff; }
+    .badge.r { background: #fff7e6; }
+    .badge.k { background: #ecfff1; }
+    .meter { height: 10px; background: #f3f4f6; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .meter > div { height: 100%; background: var(--accent); }
+    .soft { color: var(--muted); }
+    footer { text-align: center; padding: 1.5rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Learning Styles Quiz</h1>
+    <p class="lead">Answer 10 short but thoughtful questions. Then see your learning style with advice and 30 useful study tips.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="quiz-card" aria-label="Learning styles quiz">
+      <form id="quizForm">
+        <!-- Questions -->
+        <div class="question"><h3>1. When you try to remember new vocabulary, what helps you most?</h3>
+          <label class="option"><input type="radio" name="q1" value="V">Looking at pictures or symbols</label>
+          <label class="option"><input type="radio" name="q1" value="A">Hearing the word said aloud</label>
+          <label class="option"><input type="radio" name="q1" value="R">Writing the word many times</label>
+          <label class="option"><input type="radio" name="q1" value="K">Acting out or using the word</label>
+        </div>
+
+        <div class="question"><h3>2. In science class, you prefer to...</h3>
+          <label class="option"><input type="radio" name="q2" value="V">Watch diagrams or videos</label>
+          <label class="option"><input type="radio" name="q2" value="A">Listen to the teacher explain</label>
+          <label class="option"><input type="radio" name="q2" value="R">Read the textbook carefully</label>
+          <label class="option"><input type="radio" name="q2" value="K">Do the experiment yourself</label>
+        </div>
+
+        <div class="question"><h3>3. When studying history, what do you enjoy most?</h3>
+          <label class="option"><input type="radio" name="q3" value="V">Looking at maps or timelines</label>
+          <label class="option"><input type="radio" name="q3" value="A">Hearing stories from the teacher</label>
+          <label class="option"><input type="radio" name="q3" value="R">Reading about events in detail</label>
+          <label class="option"><input type="radio" name="q3" value="K">Visiting a museum or role-playing</label>
+        </div>
+
+        <div class="question"><h3>4. When your teacher gives instructions, you usually...</h3>
+          <label class="option"><input type="radio" name="q4" value="V">Like to see the steps written down</label>
+          <label class="option"><input type="radio" name="q4" value="A">Understand best when they explain aloud</label>
+          <label class="option"><input type="radio" name="q4" value="R">Take notes and read them later</label>
+          <label class="option"><input type="radio" name="q4" value="K">Want to try the task right away</label>
+        </div>
+
+        <div class="question"><h3>5. When preparing for a test, what feels most effective?</h3>
+          <label class="option"><input type="radio" name="q5" value="V">Drawing charts or mind maps</label>
+          <label class="option"><input type="radio" name="q5" value="A">Explaining ideas to a friend aloud</label>
+          <label class="option"><input type="radio" name="q5" value="R">Re-reading notes and textbooks</label>
+          <label class="option"><input type="radio" name="q5" value="K">Practicing with examples or models</label>
+        </div>
+
+        <div class="question"><h3>6. In English class, how do you enjoy learning most?</h3>
+          <label class="option"><input type="radio" name="q6" value="V">Watching films with subtitles</label>
+          <label class="option"><input type="radio" name="q6" value="A">Listening to podcasts or songs</label>
+          <label class="option"><input type="radio" name="q6" value="R">Reading books, articles, or lyrics</label>
+          <label class="option"><input type="radio" name="q6" value="K">Acting in role-plays or games</label>
+        </div>
+
+        <div class="question"><h3>7. When solving a problem in math, you usually...</h3>
+          <label class="option"><input type="radio" name="q7" value="V">Sketch a diagram or picture</label>
+          <label class="option"><input type="radio" name="q7" value="A">Talk through it with a friend</label>
+          <label class="option"><input type="radio" name="q7" value="R">Write down the steps carefully</label>
+          <label class="option"><input type="radio" name="q7" value="K">Move objects or use your hands</label>
+        </div>
+
+        <div class="question"><h3>8. When you join group work, you...</h3>
+          <label class="option"><input type="radio" name="q8" value="V">Prefer drawing posters or visuals</label>
+          <label class="option"><input type="radio" name="q8" value="A">Like to discuss ideas actively</label>
+          <label class="option"><input type="radio" name="q8" value="R">Take notes and organize ideas</label>
+          <label class="option"><input type="radio" name="q8" value="K">Build models or show examples</label>
+        </div>
+
+        <div class="question"><h3>9. If you want to remember a poem, you...</h3>
+          <label class="option"><input type="radio" name="q9" value="V">Picture the images inside it</label>
+          <label class="option"><input type="radio" name="q9" value="A">Read it aloud many times</label>
+          <label class="option"><input type="radio" name="q9" value="R">Copy it into your notebook</label>
+          <label class="option"><input type="radio" name="q9" value="K">Act it out with gestures</label>
+        </div>
+
+        <div class="question"><h3>10. If you join a new club, how do you feel most comfortable learning?</h3>
+          <label class="option"><input type="radio" name="q10" value="V">Watching how others do it first</label>
+          <label class="option"><input type="radio" name="q10" value="A">Listening to instructions carefully</label>
+          <label class="option"><input type="radio" name="q10" value="R">Reading the rules or guide</label>
+          <label class="option"><input type="radio" name="q10" value="K">Trying the activity straight away</label>
+        </div>
+
+        <div class="actions">
+          <button type="submit">See My Results</button>
+          <button type="reset" class="secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="result-area" aria-live="polite" aria-atomic="true">
+      <div class="result-card" id="resultCard" hidden>
+        <h2>Your Learning Style</h2>
+        <p class="soft" id="styleLine"></p>
+        <div class="soft" id="descLine"></div>
+
+        <h3 style="margin-top:1rem">Your Scores</h3>
+        <div class="soft" style="display:grid; gap:0.5rem;">
+          <div><span class="badge v">Visual</span><div class="meter"><div id="barV" style="width:0%"></div></div></div>
+          <div><span class="badge a">Auditory</span><div class="meter"><div id="barA" style="width:0%"></div></div></div>
+          <div><span class="badge r">Read/Write</span><div class="meter"><div id="barR" style="width:0%"></div></div></div>
+          <div><span class="badge k">Kinesthetic</span><div class="meter"><div id="barK" style="width:0%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="tips-card" id="tipsCard" hidden>
+        <h2>30 Easy Study Tips</h2>
+        <p class="soft">Try some of these. They work for many styles. Choose what feels right for you.</p>
+        <ol id="tipsList" class="soft" style="padding-left:1.2rem; margin:0; display:grid; gap:0.35rem;"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Learning is a journey. Find your way with calm steps. ✦</small>
+  </footer>
+
+  <script>
+    const form = document.getElementById('quizForm');
+    const resultCard = document.getElementById('resultCard');
+    const tipsCard = document.getElementById('tipsCard');
+    const styleLine = document.getElementById('styleLine');
+    const descLine = document.getElementById('descLine');
+    const bars = { V: document.getElementById('barV'), A: document.getElementById('barA'), R: document.getElementById('barR'), K: document.getElementById('barK') };
+
+    const DESCS = {
+      V: 'You learn well with pictures, diagrams, and colour. Try mind maps, charts, and highlighting key ideas.',
+      A: 'You learn well by listening and speaking. Try study groups, class discussions, and reading aloud.',
+      R: 'You learn well by reading and writing. Try making notes, rewriting information, and creating summaries.',
+      K: 'You learn well by doing and moving. Try role plays, building models, and hands-on practice.'
+    };
+
+    const TIPS = [
+      'Study at the same time every day.', 'Keep your desk clean and simple.', 'Take short breaks every 25 minutes.',
+      'Drink water while you study.', 'Sleep 7–9 hours at night.', 'Write a to-do list for the day.',
+      'Start with a small, easy task.', 'Turn off phone alerts.', 'Use a timer for focus.',
+      'Read your notes out loud.', 'Teach a friend one idea.', 'Use new words in a sentence.',
+      'Make small pictures or icons.', 'Make flashcards and review.', 'Repeat hard parts three times.',
+      'Stand up and stretch often.', 'Go for a short walk.', 'Study in a quiet place.',
+      'Use simple mind maps.', 'Highlight only key words.', 'Ask one question in class.',
+      'Check old tests to learn.', 'Do practice tasks often.', 'Record your voice and listen.',
+      'Write a short summary after class.', 'Use colour to group ideas.', 'Put big goals on small steps.',
+      'Reward yourself after study.', 'Review before sleep.', 'Be kind to yourself. Keep going.'
+    ];
+
+    function calcScores(fd) {
+      const scores = { V: 0, A: 0, R: 0, K: 0 };
+      for (let i = 1; i <= 10; i++) {
+        const v = fd.get('q' + i);
+        if (v && scores[v] !== undefined) scores[v]++;
+      }
+      return scores;
+    }
+
+    function describeTop(keys) {
+      if (keys.length === 1) return DESCS[keys[0]];
+      return keys.map(k => DESCS[k]).join(' ');
+    }
+
+    function showTips() {
+      const ol = document.getElementById('tipsList');
+      ol.innerHTML = '';
+      TIPS.forEach(t => { const li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const scores = calcScores(fd);
+      const max = Math.max(scores.V, scores.A, scores.R, scores.K);
+      const top = Object.keys(scores).filter(k => scores[k] === max);
+      const names = { V: 'Visual', A: 'Auditory', R: 'Read/Write', K: 'Kinesthetic' };
+      styleLine.textContent = top.length === 1 ? `Your main style is ${names[top[0]]}.` : `You are mixed: ${top.map(k => names[k]).join(' & ')}.`;
+      descLine.textContent = describeTop(top);
+      Object.entries(scores).forEach(([k, v]) => { bars[k].style.width = Math.round((v/10)*100) + '%'; });
+      resultCard.hidden = false; showTips(); tipsCard.hidden = false;
+      resultCard.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
